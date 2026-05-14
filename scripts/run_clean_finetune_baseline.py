@@ -14,7 +14,7 @@ from PIL import Image
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from torchvision import models, transforms
-from torchvision.models import ResNet18_Weights, ResNet50_Weights
+from torchvision.models import ResNet18_Weights, ResNet50_Weights, ResNet101_Weights
 
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
@@ -78,6 +78,9 @@ def build_resnet(model_name: str, num_classes: int, weights_version: str):
     elif model_name == "resnet50":
         weights = ResNet50_Weights.IMAGENET1K_V2 if weights_version == "v2" else ResNet50_Weights.IMAGENET1K_V1
         model = models.resnet50(weights=weights)
+    elif model_name == "resnet101":
+        weights = ResNet101_Weights.IMAGENET1K_V2 if weights_version == "v2" else ResNet101_Weights.IMAGENET1K_V1
+        model = models.resnet101(weights=weights)
     else:
         raise ValueError(f"Unsupported model: {model_name}")
     feature_dim = model.fc.in_features
@@ -325,7 +328,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run clean supervised fine-tuning retrieval baseline.")
     parser.add_argument("--protocol-dir", type=Path, default=DEFAULT_PROTOCOL_DIR)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
-    parser.add_argument("--model", choices=["resnet18", "resnet50"], default="resnet18")
+    parser.add_argument("--model", choices=["resnet18", "resnet50", "resnet101"], default="resnet18")
     parser.add_argument("--weights-version", choices=["v1", "v2"], default="v2")
     parser.add_argument("--train-mode", choices=["fc", "layer4", "layer3_layer4", "full"], default="layer4")
     parser.add_argument("--epochs", type=int, default=1)

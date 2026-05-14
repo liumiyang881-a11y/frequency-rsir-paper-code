@@ -15,6 +15,7 @@ DEEP_DIRS = [
 ]
 FINETUNE_DIRS = [
     PROJECT_DIR / "outputs" / "clean_finetune_baseline" / "resisc45_v1_resnet18_layer4_e1",
+    PROJECT_DIR / "outputs" / "clean_finetune_baseline" / "resisc45_v1_resnet101_layer4_e3",
 ]
 OUTPUT_DIR = PROJECT_DIR / "outputs" / "formal_baseline_summary" / "resisc45_v1"
 
