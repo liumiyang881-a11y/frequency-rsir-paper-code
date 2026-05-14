@@ -1,0 +1,9 @@
+{
+  "dataset_dir": "E:/Download/txq/txq/rsir_relabel/data/RESISC45_images",
+  "output_dir": "E:/Download/txq/txq/rsir_relabel/codex_frequency_rsir/outputs/first_round",
+  "image_size": 256,
+  "radial_bins": 32,
+  "max_per_class": 0,
+  "random_seed": 42,
+  "selected_classes_for_spectrum": 12
+}

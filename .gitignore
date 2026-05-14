@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Data and large generated outputs
+data/
+datasets/
+RESISC45_images/
+outputs/
+checkpoints/
+weights/
+runs/
+logs/
+
+# Model and feature cache files
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Generated reports and heavy media
+*.pdf
+*.html
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Office and local notes
+*.docx
+*.pptx
+*.xlsx
+~$*
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
